@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Image Service",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/image-service/index.ts",
+      "runtimeArgs": ["-r", "ts-node/register"],
+      "cwd": "${workspaceFolder}/image-service",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Debug Metadata Service",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/metadata-service/index.ts",
+      "runtimeArgs": ["-r", "ts-node/register"],
+      "cwd": "${workspaceFolder}/metadata-service",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Debug Duplicate Service",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/duplicate-service/index.ts",
+      "runtimeArgs": ["-r", "ts-node/register"],
+      "cwd": "${workspaceFolder}/duplicate-service",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

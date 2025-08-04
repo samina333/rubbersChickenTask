@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo
+    ports:
+      - '27017:27017'
+
+  image-service:
+    build: ./image-service
+    ports:
+      - '4000:4000'
+    depends_on:
+      - duplicate-service
+      - metadata-service
+      - mongo
+
+  metadata-service:
+    build: ./metadata-service
+    ports:
+      - '4001:4001'
+    depends_on:
+      - mongo
+
+  duplicate-service:
+    build: ./duplicate-service
+    ports:
+      - '4002:4002'
+    depends_on:
+      - mongo
+
+  minio:
+    image: minio/minio
+    ports:
+      - "9000:9000"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    command: server /data
+    volumes:
+      - minio-data:/data
+
+

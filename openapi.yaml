@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: Rubber Chickens Collection API
+  version: 1.0.0
+  description: API for uploading, storing metadata, and checking duplicates for chicken images.
+
+servers:
+  - url: http://localhost
+
+paths:
+  /upload:
+    post:
+      summary: Upload an image
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                title:
+                  type: string
+                description:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Image uploaded successfully
+        '409':
+          description: Duplicate image detected
+        '500':
+          description: Server error
+
+  /meta:
+    post:
+      summary: Store image metadata
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                hash:
+                  type: string
+                title:
+                  type: string
+                description:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+                mimeType:
+                  type: string
+                size:
+                  type: number
+                createdAt:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Metadata stored
+
+  /meta/{hash}:
+    get:
+      summary: Retrieve metadata for an image by its hash
+      parameters:
+        - in: path
+          name: hash
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Metadata found
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Metadata not found
+
+  /check:
+    post:
+      summary: Check if an image is a duplicate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                hash:
+                  type: string
+      responses:
+        '200':
+          description: Duplicate check result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  duplicate:
+                    type: boolean
